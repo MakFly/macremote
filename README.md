@@ -37,18 +37,16 @@ Ils communiquent par un tunnel SSH que le client ouvre tout seul : l'agent n'est
 ## Comment ça marche
 
 ```mermaid
-flowchart LR
-    subgraph Mac["Mac (agent Swift)"]
-        SCK["ScreenCaptureKit<br/>capture NV12"] --> VT["VideoToolbox<br/>H.264 matériel"]
-        VT --> SRV["Serveur TCP<br/>127.0.0.1:7878"]
-        SRV --> INJ["CGEvent<br/>souris + clavier"]
+flowchart TB
+    subgraph Mac["Mac : agent Swift"]
+        direction LR
+        SCK["ScreenCaptureKit<br/>capture NV12"] --> VT["VideoToolbox<br/>H.264 matériel"] --> SRV["Serveur TCP<br/>127.0.0.1:7878"] --> INJ["CGEvent<br/>souris + clavier"]
     end
-    subgraph PC["Windows (client Rust)"]
-        NET["Réseau"] --> DEC["openh264<br/>décodage sans délai"]
-        DEC --> GPU["wgpu<br/>YUV → RGB"]
-        WIN["winit<br/>fenêtre + entrées"] --> NET
+    subgraph PC["Windows : client Rust"]
+        direction LR
+        WIN["winit<br/>fenêtre + entrées"] --> NET["Réseau"] --> DEC["openh264<br/>décodage sans délai"] --> GPU["wgpu<br/>YUV → RGB"]
     end
-    SRV <== "tunnel SSH (ssh -L)" ==> NET
+    Mac <== "tunnel SSH (ssh -L) : vidéo ↓ · souris et clavier ↑" ==> PC
 ```
 
 Détails dans [docs/architecture.md](docs/architecture.md).
