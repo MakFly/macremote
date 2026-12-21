@@ -1,0 +1,13 @@
+# Rust build output
+/client/target/
+/tools/make-icons/target/
+
+# Local copy of the built client (desktop shortcut target)
+/bin/
+
+# Built macOS app
+/agent/MacRemoteAgent.app/
+
+# Code-signing keychain and private key (created by setup-signing.sh): never commit
+/agent/signing/
+signing/

@@ -1,0 +1,21 @@
+[package]
+name = "macremote-client"
+description = "MacRemote — native Windows client for a low-latency Mac remote desktop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bytemuck = { version = "1.25.2", features = ["derive"] }
+openh264 = "0.9.10"
+png = "0.18.1"
+pollster = "1.0.3"
+wgpu = "31.0.1"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
+winit = "0.30"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[build-dependencies]
+winresource = "0.1.34"

@@ -1,0 +1,8 @@
+[package]
+name = "make-icons"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ico = "0.6.0"
+resvg = "0.51.0"
