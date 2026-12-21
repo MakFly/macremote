@@ -11,3 +11,4 @@
 # Code-signing keychain and private key (created by setup-signing.sh): never commit
 /agent/signing/
 signing/
+/dist/
